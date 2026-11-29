@@ -40,7 +40,7 @@ in {
 
   virtualisation.oci-containers.containers = {
     wireguard-pia = {
-      image = "thrnz/docker-wireguard-pia:latest";
+      image = "docker.io/thrnz/docker-wireguard-pia:latest";
       extraOptions = [
         "--cap-add=NET_ADMIN"
         "--device=/dev/net/tun:/dev/net/tun"
