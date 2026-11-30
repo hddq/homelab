@@ -66,7 +66,7 @@ resource "proxmox_virtual_environment_vm" "nix_forge" {
     import_from  = proxmox_download_file.debian_trixie_cloud_image.id
     file_format  = "raw"
     interface    = "scsi0"
-    size         = 64
+    size         = 128
     iothread     = false
     discard      = "on"
   }
