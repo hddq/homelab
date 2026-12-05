@@ -235,6 +235,8 @@ metadata:
   name: ${BACKUP_NAME}
   namespace: ${ns}
 spec:
+  podSecurityContext:
+    runAsUser: 0
   failedJobsHistoryLimit: 2
   successfulJobsHistoryLimit: 2
   backend:

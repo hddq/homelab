@@ -16,6 +16,8 @@ metadata:
   name: daily-backup
   namespace: {{ $name }}
 spec:
+  podSecurityContext:
+    runAsUser: 0
   backend:
     s3:
       endpoint: {{ $.Values.s3.endpoint }}
