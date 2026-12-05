@@ -14,6 +14,13 @@
     };
     initrd.availableKernelModules = ["xhci_pci" "ahci" "nvme" "usbhid" "sd_mod"];
     kernelModules = ["kvm-intel"];
+
+    # Cap dirty page accumulation to avoid multi-second writeback stalls on the DRAM-less BX500 SSD
+    # (especially with VM io.cache = "writeback" enabled).
+    kernel.sysctl = {
+      "vm.dirty_background_bytes" = 67108864; # 64 MiB
+      "vm.dirty_bytes" = 268435456; # 256 MiB
+    };
   };
 
   networking = {

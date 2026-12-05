@@ -97,6 +97,7 @@ resource "incus_instance" "talos" {
       pool            = "default"
       size            = "${each.value.os_disk_gb}GiB"
       "io.bus"        = "virtio-scsi"
+      "io.cache"      = "writeback"
       "boot.priority" = "10"
     }
   }
@@ -106,9 +107,10 @@ resource "incus_instance" "talos" {
     name = "pvc"
     type = "disk"
     properties = {
-      pool     = "default"
-      source   = incus_storage_volume.pvc[each.key].name
-      "io.bus" = "virtio-scsi"
+      pool       = "default"
+      source     = incus_storage_volume.pvc[each.key].name
+      "io.bus"   = "virtio-scsi"
+      "io.cache" = "writeback"
     }
   }
 
