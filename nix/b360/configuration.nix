@@ -1,4 +1,8 @@
 {
+  imports = [
+    ./incus.nix
+  ];
+
   boot = {
     loader = {
       systemd-boot = {
@@ -24,26 +28,53 @@
   systemd.network = {
     enable = true;
 
-    netdevs."20-vlan20" = {
-      netdevConfig = {
-        Kind = "vlan";
-        Name = "vlan20";
+    netdevs = {
+      "10-br0" = {
+        netdevConfig = {
+          Kind = "bridge";
+          Name = "br0";
+        };
+        bridgeConfig = {
+          VLANFiltering = true;
+          DefaultPVID = "none";
+        };
       };
-      vlanConfig.Id = 20;
+
+      "20-vlan20" = {
+        netdevConfig = {
+          Kind = "vlan";
+          Name = "vlan20";
+        };
+        vlanConfig.Id = 20;
+      };
     };
 
-    networks."10-enp1s0" = {
-      matchConfig.Name = "enp1s0";
-      vlan = ["vlan20"];
-      linkConfig.RequiredForOnline = "carrier";
-    };
+    networks = {
+      "10-enp1s0" = {
+        matchConfig.Name = "enp1s0";
+        networkConfig.Bridge = "br0";
+        bridgeVLANs = [
+          {VLAN = "2-4094";}
+        ];
+        linkConfig.RequiredForOnline = "enslaved";
+      };
 
-    networks."20-vlan20" = {
-      matchConfig.Name = "vlan20";
-      address = ["192.168.20.20/24"];
-      gateway = ["192.168.20.1"];
-      dns = ["192.168.41.13" "192.168.70.2"];
-      linkConfig.RequiredForOnline = "routable";
+      "15-br0" = {
+        matchConfig.Name = "br0";
+        vlan = ["vlan20"];
+        bridgeVLANs = [
+          {VLAN = "20";}
+        ];
+        linkConfig.RequiredForOnline = "carrier";
+      };
+
+      "20-vlan20" = {
+        matchConfig.Name = "vlan20";
+        address = ["192.168.20.20/24"];
+        gateway = ["192.168.20.1"];
+        dns = ["192.168.41.13" "192.168.70.2"];
+        linkConfig.RequiredForOnline = "routable";
+      };
     };
   };
 
