@@ -40,7 +40,7 @@ list_charts() {
     git fetch --depth=1 origin "$base_ref" 2>/dev/null || true
 
     for chart in $all_charts; do
-      if git diff --name-only "origin/$base_ref" HEAD -- "$chart" 2>/dev/null | grep -q .; then
+      if grep -q . < <(git diff --name-only "origin/$base_ref" HEAD -- "$chart" 2>/dev/null); then
         echo "$chart"
       fi
     done

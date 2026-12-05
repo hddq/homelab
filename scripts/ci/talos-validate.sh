@@ -30,7 +30,7 @@ for env_dir in "${ENVIRONMENTS_DIR}"/*; do
   mkdir -p "${output_dir}"
 
   echo "🔍 Validating Talos environment: ${environment}..."
-  cp -r "${env_dir}"/* "${output_dir}/"
+  cp -R "${env_dir}"/* "${output_dir}/"
   cp "${DUMMY_SECRET}" "${output_dir}/secrets.yaml"
 
   topf --topfconfig "${output_dir}/topf.yaml" render -o "${output_dir}/clusterconfig"
