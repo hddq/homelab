@@ -69,6 +69,7 @@
         cilium-cli
         hubble
         openssl
+        incus.client
       ];
 
       shellHook = ''
