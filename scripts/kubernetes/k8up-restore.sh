@@ -22,6 +22,7 @@ FORCE=false
 WAIT=true
 CLEANUP=false
 DRY_RUN=false
+DELETE_EXTRA=false
 TIMEOUT=1800
 
 usage() {
@@ -35,9 +36,10 @@ Arguments:
   <pvc-name>            Target PVC name to restore into
 
 Options:
-  --snapshot <id>       Restic snapshot ID to restore (default: latest for namespace)
+  --snapshot <id>       Restic snapshot ID to restore (default: latest matching /data/<pvc-name> in namespace)
   --filter <path>       Optional restoreFilter path (e.g. /data/<pvc-name>)
   --tags <t1,t2>        Optional comma-separated restic tags to match
+  --delete              Delete extra files in target PVC that are absent from the snapshot
   --force               Skip interactive confirmation prompts
   --no-wait             Submit Restore CR and exit without waiting
   --cleanup             Delete the Restore CR after it succeeds
@@ -73,6 +75,10 @@ while [[ $# -gt 0 ]]; do
       [[ $# -lt 2 ]] && { echo -e "${RED}Error:${NC} --tags requires a value."; exit 1; }
       TAGS="$2"
       shift 2
+      ;;
+    --delete)
+      DELETE_EXTRA=true
+      shift
       ;;
     --force)
       FORCE=true
@@ -142,6 +148,24 @@ S3_BUCKET=$(kubectl get schedules.k8up.io -A -o jsonpath='{.items[0].spec.backen
 S3_ENDPOINT="${S3_ENDPOINT:-$DEFAULT_S3_ENDPOINT}"
 S3_BUCKET="${S3_BUCKET:-$DEFAULT_S3_BUCKET}"
 
+# Auto-resolve latest snapshot for this exact PVC in this namespace when --snapshot is omitted
+SNAPSHOT_DATE=""
+if [[ -z "$SNAPSHOT" ]]; then
+  EXPECTED_PATH="/data/${PVC_NAME}"
+  MATCHED_LINE=$(kubectl get snapshots.k8up.io -n "$NAMESPACE" --sort-by='.spec.date' \
+    -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.spec.date}{"\t"}{.spec.paths[*]}{"\n"}{end}' 2>/dev/null \
+    | awk -v p="$EXPECTED_PATH" '{ for (i=3; i<=NF; i++) if ($i == p) { last=$1"\t"$2; break } } END { print last }' || true)
+
+  if [[ -z "$MATCHED_LINE" ]]; then
+    echo -e "${RED}Error:${NC} No K8up Snapshot found in namespace '${NAMESPACE}' for path '${EXPECTED_PATH}'."
+    echo -e "${YELLOW}Hint:${NC} Inspect available snapshots with: kubectl get snapshots.k8up.io -n ${NAMESPACE}"
+    exit 1
+  fi
+
+  SNAPSHOT="${MATCHED_LINE%%$'\t'*}"
+  SNAPSHOT_DATE="${MATCHED_LINE#*$'\t'}"
+fi
+
 # Check for running pods currently mounting this PVC
 ACTIVE_PODS=$(kubectl get pods -n "$NAMESPACE" \
   --field-selector=status.phase!=Succeeded,status.phase!=Failed \
@@ -150,7 +174,12 @@ ACTIVE_PODS=$(kubectl get pods -n "$NAMESPACE" \
 
 echo -e "${BLUE}📦 S3 Backend:${NC}  ${S3_ENDPOINT}/${S3_BUCKET}"
 echo -e "${BLUE}🎯 Target PVC:${NC}  ${NAMESPACE}/${PVC_NAME}"
-echo -e "${BLUE}📸 Snapshot:${NC}    ${SNAPSHOT:-latest}"
+if [[ -n "$SNAPSHOT_DATE" ]]; then
+  echo -e "${BLUE}📸 Snapshot:${NC}    ${SNAPSHOT} (auto-resolved, ${SNAPSHOT_DATE})"
+else
+  echo -e "${BLUE}📸 Snapshot:${NC}    ${SNAPSHOT}"
+fi
+echo -e "${BLUE}🧹 Delete extra:${NC} ${DELETE_EXTRA}"
 [[ -n "$RESTORE_FILTER" ]] && echo -e "${BLUE}🔎 Filter:${NC}      ${RESTORE_FILTER}"
 [[ -n "$TAGS" ]]           && echo -e "${BLUE}🏷️  Tags:${NC}        ${TAGS}"
 
@@ -194,9 +223,13 @@ metadata:
   name: ${RESTORE_NAME}
   namespace: ${NAMESPACE}
 spec:
+  podSecurityContext:
+    runAsUser: 0
   restoreMethod:
     folder:
       claimName: ${PVC_NAME}"
+
+[[ "$DELETE_EXTRA" == true ]] && MANIFEST+=$'\n'"  delete: true"
 
 [[ -n "$SNAPSHOT_YAML" ]] && MANIFEST+=$'\n'"${SNAPSHOT_YAML}"
 [[ -n "$FILTER_YAML" ]]   && MANIFEST+=$'\n'"${FILTER_YAML}"
