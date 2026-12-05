@@ -42,7 +42,7 @@ spec:
             - "until nc -z postgres-rw.postgres.svc.cluster.local 5432; do echo waiting for postgres; sleep 2; done"
       containers:
         - name: audiomuse-flask
-          image: ghcr.io/neptunehub/audiomuse-ai:3.7.7@sha256:0b46a778c25e7eab0d7362cea521fbbba846b0580f8e055d1b66360e5bb0e746
+          image: ghcr.io/neptunehub/audiomuse-ai:3.8.0@sha256:7e75b8b3586bcd460da9028534ce8e8111f9591d5669961d0044596b64cb1547
           imagePullPolicy: IfNotPresent
           securityContext:
             readOnlyRootFilesystem: true
@@ -148,7 +148,7 @@ spec:
             - "until nc -z postgres-rw.postgres.svc.cluster.local 5432; do echo waiting for postgres; sleep 2; done"
       containers:
         - name: audiomuse-worker
-          image: ghcr.io/neptunehub/audiomuse-ai:3.7.7@sha256:0b46a778c25e7eab0d7362cea521fbbba846b0580f8e055d1b66360e5bb0e746
+          image: ghcr.io/neptunehub/audiomuse-ai:3.8.0@sha256:7e75b8b3586bcd460da9028534ce8e8111f9591d5669961d0044596b64cb1547
           imagePullPolicy: IfNotPresent
           securityContext:
             readOnlyRootFilesystem: true
