@@ -1,6 +1,7 @@
 {
   imports = [
     ./incus.nix
+    ./node-exporter.nix
   ];
 
   boot = {
