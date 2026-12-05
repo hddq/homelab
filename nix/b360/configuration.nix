@@ -28,6 +28,7 @@
 
   systemd.network = {
     enable = true;
+    wait-online.extraArgs = ["--interface=vlan20"];
 
     netdevs = {
       "10-br0" = {
