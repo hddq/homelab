@@ -1,6 +1,6 @@
 dependencies:
 - name: victoria-metrics-agent
   repository: https://victoriametrics.github.io/helm-charts
-  version: 0.53.0
-digest: sha256:8f822fdb5ca24cf6a7c19a62864ccd9a0245647898936e584969ea4f592edc08
-generated: "2026-11-24T19:52:33.159457081Z"
+  version: 0.54.0
+digest: sha256:9bc9112887044b7e30bb0572414155f574a916d04229b0e29f0568a87d6054cd
+generated: "2026-12-08T22:36:06.245221361Z"
