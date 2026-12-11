@@ -190,6 +190,11 @@
     {
       "matchPackageNames": ["ghcr.io/0xerr0r/blocky"],
       "groupName": "blocky"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     }
   ]
 }
