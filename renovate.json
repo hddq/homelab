@@ -92,6 +92,15 @@
       "customType": "regex",
       "managerFilePatterns": ["**/values.yaml"],
       "matchStrings": ["# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>[^\\s]+)\\n\\s+tag:\\s+(?<currentValue>[^\\s]+)(?:\\n\\s+digest:\\s+(?<currentDigest>[^\\s]+))?"]
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["kubernetes/clusters/homelab/apps/**/cluster.yaml"],
+      "matchStrings": [
+        "imageName:\\s*(?<depName>[^:@\\s]+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+        "reference:\\s*(?<depName>[^:@\\s]+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
+      ],
+      "datasourceTemplate": "docker"
     }
   ],
   "packageRules": [
