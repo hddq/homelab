@@ -10,3 +10,4 @@ nodes:
   - host: k8s-prod-worker-1
     ip: 192.168.20.101
     role: worker
+    schematicId: "@schematic-worker.yaml"
