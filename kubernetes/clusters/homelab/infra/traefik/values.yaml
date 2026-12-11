@@ -45,6 +45,12 @@ traefik:
       http:
         tls:
           enabled: true
+      transport:
+        respondingTimeouts:
+          # Disabled because large Immich video uploads (2GB+) exceed Traefik's 60s default readTimeout
+          readTimeout: 0s
+          writeTimeout: 0s
+          idleTimeout: 180s
 
   ingressRoute:
     dashboard:
