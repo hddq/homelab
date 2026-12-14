@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   pkgs,
   modulesPath,
   ...
@@ -119,6 +120,7 @@ in {
 
         packages = [
           pkgs-unstable.kiro-cli
+          pkgs-unstable.glab
         ];
       };
 
@@ -136,9 +138,15 @@ in {
 
         git = {
           enable = true;
-          settings.user = {
-            name = "hddq";
-            email = "git@hddq.org";
+          settings = {
+            user = {
+              name = "hddq";
+              email = "git@hddq.org";
+            };
+            credential."https://gitlab.com".helper = [
+              ""
+              "!${lib.getExe pkgs-unstable.glab} auth git-credential"
+            ];
           };
           # Written by forge-disk-cleanup once the local submodule mirrors exist;
           # git ignores a missing include file.
