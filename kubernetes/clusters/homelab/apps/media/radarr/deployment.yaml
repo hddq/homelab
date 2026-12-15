@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: wait-for-postgres
-          image: busybox:1.38.0@sha256:2d0d9169fc0a3269ef05f24de738404f8dea709fa115a63d6c24190d6a452082
+          image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
@@ -40,7 +40,7 @@ spec:
             - "until nc -z postgres-rw.postgres.svc.cluster.local 5432; do echo waiting for postgres; sleep 2; done"
       containers:
         - name: radarr
-          image: ghcr.io/home-operations/radarr:7.1.0@sha256:d259bde2be6b1997c1832cf981d50017f919b305ed3dc9ce445c4661956553f3
+          image: ghcr.io/home-operations/radarr:7.1.1@sha256:413f77b7d1620fab6cf6910f1872d86326d0f18bb6eef9c5c98cdbb497670a2c
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
