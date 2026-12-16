@@ -1,6 +1,6 @@
 dependencies:
 - name: alertmanager
   repository: https://prometheus-community.github.io/helm-charts
-  version: 2.5.3
-digest: sha256:c12b5c7fc0c3bec93dd206f7b24721910bb429edba47b70b0c700f1636d4d8ba
-generated: "2026-12-02T22:00:47.004030221Z"
+  version: 2.6.0
+digest: sha256:18527fb8b2a8aeebe6905c7e873a5d0e1e617d9e665e0e0563575283ed0bd7a4
+generated: "2026-12-16T05:17:24.785977377Z"
