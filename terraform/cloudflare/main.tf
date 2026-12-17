@@ -144,3 +144,12 @@ resource "cloudflare_email_routing_catch_all" "catch_all" {
     value = [cloudflare_email_routing_address.main_mail.email]
   }]
 }
+
+# LSPosed Modules Repo verification: hddq.org
+resource "cloudflare_dns_record" "lsposed_verification" {
+  zone_id = local.zone_id
+  name    = "hddq.org"
+  type    = "TXT"
+  content = "\"lsposed-modules-repo-verification=hddq\""
+  ttl     = 1
+}
