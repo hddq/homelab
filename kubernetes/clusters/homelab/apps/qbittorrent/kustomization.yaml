@@ -4,6 +4,7 @@ namespace: qbittorrent
 resources:
   - namespace.yaml
   - pvc.yaml
+  - configmap.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml

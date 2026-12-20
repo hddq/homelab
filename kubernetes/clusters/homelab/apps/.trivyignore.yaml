@@ -10,8 +10,8 @@ misconfigurations:
   - id: KSV-0119
     paths:
       - "qbittorrent/deployment.yaml"
-    statement: Gluetun VPN container requires NET_RAW for iptables firewall rules and ping health checks
+    statement: wireguard-pia VPN container requires NET_RAW for iptables firewall rules and ping health checks
   - id: KSV-0014
     paths:
       - "qbittorrent/deployment.yaml"
-    statement: Gluetun VPN container requires write access to root filesystem for OpenVPN, DNS, and network configuration
+    statement: wireguard-pia VPN container requires write access to root filesystem for WireGuard, DNS, and network configuration
