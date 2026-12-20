@@ -41,7 +41,7 @@ in {
 
   virtualisation.oci-containers.containers = {
     wireguard-pia = {
-      image = "docker.io/thrnz/docker-wireguard-pia:20261207_master_6c4ba52";
+      image = "docker.io/thrnz/docker-wireguard-pia:20261207_testing_d3efc38";
       extraOptions = [
         "--cap-add=NET_ADMIN"
         "--device=/dev/net/tun:/dev/net/tun"
