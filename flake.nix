@@ -27,7 +27,7 @@
       version = "1.15.0";
       src = pkgs.fetchurl {
         url = "https://github.com/siderolabs/talos/releases/download/v${version}/talosctl-linux-amd64";
-        hash = "sha256-yxP0hB2cQXY79elaigab+sXV6RS7mdTQ89U847Y6fs4=";
+        hash = "sha256-YJ3jTQSE34bt1wx1tnGOXecmDxHKe1XNaLxinY/M2No=";
       };
       dontUnpack = true;
       installPhase = ''
