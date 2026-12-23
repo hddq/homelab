@@ -23,7 +23,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: wireguard-pia
-          image: docker.io/thrnz/docker-wireguard-pia:20261207_master_6c4ba52@sha256:1d9af2730f24e8f5839682ba6fe5657021ee5911fa3353dcd450226a7a26c340
+          image: docker.io/thrnz/docker-wireguard-pia:20261207_testing_d3efc38@sha256:8d8136c9e5ec33b64429a51ade2f337a056babeaec6b075fce3d09ae69b1cfcf
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
