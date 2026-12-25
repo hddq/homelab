@@ -27,6 +27,17 @@
   "customManagers": [
     {
       "customType": "regex",
+      "managerFilePatterns": ["flake.nix"],
+      "matchStrings": [
+        "pname\\s*=\\s*\"topf\";\\s+version\\s*=\\s*\"(?<currentValue>v?\\d+\\.\\d+\\.\\d+)\";\\s+src\\s*=\\s*pkgs\\.fetchurl\\s*\\{\\s+url\\s*=\\s*\"[^\"]+\";\\s+sha256\\s*=\\s*\"(?<currentDigest>[a-f0-9]{64})\";"
+      ],
+      "depNameTemplate": "postfinance/topf",
+      "datasourceTemplate": "github-release-attachments",
+      "versioningTemplate": "semver",
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": ["talos/versions.yaml", "talos/environments/**/topf.yaml", "flake.nix"],
       "matchStrings": [
         "TALOS_VERSION: (?<currentValue>v?\\d+\\.\\d+\\.\\d+)",

@@ -14,7 +14,7 @@
       version = "0.6.0";
       src = pkgs.fetchurl {
         url = "https://github.com/postfinance/topf/releases/download/v${version}/topf_linux_amd64.tar.gz";
-        hash = "sha256-RY30sl9BgaMe02HAWSGU9+uebnsT5wlvh0VFOv3qrfs=";
+        sha256 = "458df4b25f4181a31ed361c0592194f7eb9e6e7b13e7096f8745453afdeaadfb";
       };
       sourceRoot = ".";
       installPhase = ''
