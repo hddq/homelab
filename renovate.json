@@ -33,8 +33,7 @@
       ],
       "depNameTemplate": "postfinance/topf",
       "datasourceTemplate": "github-release-attachments",
-      "versioningTemplate": "semver",
-      "extractVersionTemplate": "^v?(?<version>.+)$"
+      "versioningTemplate": "semver"
     },
     {
       "customType": "regex",
