@@ -11,10 +11,10 @@
 
     topf = pkgs.stdenv.mkDerivation rec {
       pname = "topf";
-      version = "v0.6.0";
+      version = "v0.7.0";
       src = pkgs.fetchurl {
         url = "https://github.com/postfinance/topf/releases/download/${version}/topf_linux_amd64.tar.gz";
-        sha256 = "458df4b25f4181a31ed361c0592194f7eb9e6e7b13e7096f8745453afdeaadfb";
+        sha256 = "ddfd8cced5c6298b1bbd2bfb26e41ead474fbec0b8ba1624515df2cff8326f7d";
       };
       sourceRoot = ".";
       installPhase = ''
