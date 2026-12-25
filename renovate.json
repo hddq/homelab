@@ -195,7 +195,8 @@
     },
     {
       "matchPackageNames": ["ghcr.io/home-operations/qbittorrent"],
-      "groupName": "qbittorrent"
+      "groupName": "qbittorrent",
+      "automerge": false
     },
     {
       "matchPackageNames": ["ghcr.io/0xerr0r/blocky"],
