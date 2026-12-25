@@ -83,7 +83,7 @@ in {
     };
 
     qbittorrent = {
-      image = "ghcr.io/home-operations/qbittorrent:5.3.1";
+      image = "ghcr.io/home-operations/qbittorrent:5.3.2";
       dependsOn = ["wireguard-pia"];
       user = "1000:1000";
       extraOptions = [
