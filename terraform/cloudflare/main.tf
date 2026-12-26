@@ -104,6 +104,28 @@ resource "cloudflare_dns_record" "fdroid_cloudflare_pages" {
   proxied = true
 }
 
+# Cloudflare Pages: ota.hddq.org
+resource "cloudflare_pages_project" "ota" {
+  account_id        = local.account_id
+  name              = "ota-hddq-org"
+  production_branch = "main"
+}
+
+resource "cloudflare_pages_domain" "ota" {
+  account_id   = local.account_id
+  project_name = cloudflare_pages_project.ota.name
+  name         = "ota.hddq.org"
+}
+
+resource "cloudflare_dns_record" "ota_cloudflare_pages" {
+  zone_id = local.zone_id
+  name    = "ota"
+  type    = "CNAME"
+  content = cloudflare_pages_project.ota.subdomain
+  ttl     = 1
+  proxied = true
+}
+
 # Email Routing: hddq.org
 resource "cloudflare_email_routing_settings" "this" {
   zone_id = local.zone_id
