@@ -92,10 +92,16 @@ in {
     };
   };
 
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+    dockerSocket.enable = true;
+  };
+
   users.users.hddq = {
     isNormalUser = true;
     description = "hddq";
-    extraGroups = ["wheel"];
+    extraGroups = ["wheel" "podman" "kvm"];
     linger = true;
     shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
