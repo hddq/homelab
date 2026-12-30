@@ -105,10 +105,13 @@ in {
     };
   };
 
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-    dockerSocket.enable = true;
+  virtualisation = {
+    containers.enable = true;
+    podman = {
+      enable = true;
+      dockerCompat = true;
+      dockerSocket.enable = true;
+    };
   };
 
   users.users.hddq = {
@@ -116,6 +119,7 @@ in {
     description = "hddq";
     extraGroups = ["wheel" "podman" "kvm"];
     linger = true;
+    autoSubUidGidRange = true;
     shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAKFgv0ykKB0lLGjkh3fI8tUy+o8qtUcgjFPSN1AyncW hddq@main"
